@@ -1,9 +1,9 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app-check.js';
+import { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app-check.js';
 import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, addDoc } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
 import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-ai.js';
-import { firebaseConfig, ALLOWED_EMAILS, GEMINI_MODEL, APPCHECK_SITE_KEY } from './firebase-config.js';
+import { firebaseConfig, ALLOWED_EMAILS, GEMINI_MODEL, APPCHECK_SITE_KEY, APPCHECK_PROVIDER } from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
 const login = $('login'), msg = $('loginMsg');
@@ -15,7 +15,7 @@ if (firebaseConfig.apiKey === 'YOUR_API_KEY') {
   const app = initializeApp(firebaseConfig);
   if (APPCHECK_SITE_KEY) {
     if (location.hostname === 'localhost') self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    initializeAppCheck(app, { provider: APPCHECK_PROVIDER === 'v3' ? new ReCaptchaV3Provider(APPCHECK_SITE_KEY) : new ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
   }
   const auth = getAuth(app);
   const fs = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
