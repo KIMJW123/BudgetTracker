@@ -10,7 +10,7 @@ export const firebaseConfig = {
 };
 
 // 이 가계부를 쓸 두 사람의 Google 이메일 (화면 안내용. 실제 차단은 firestore.rules 가 해요)
-export const ALLOWED_EMAILS = ["jinwooda123@gmail.com", "martina123621@gmail.com "];
+export const ALLOWED_EMAILS = [];
 
 // 영수증/캡처 인식에 쓸 Gemini 모델 이름. Firebase 콘솔 > AI Logic 에서 쓸 수 있는 이름을 확인하세요.
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
