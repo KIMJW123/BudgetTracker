@@ -16,6 +16,6 @@ export const ALLOWED_EMAILS = [];
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 // (권장) App Check reCAPTCHA v3 사이트 키. 없으면 빈 문자열. README 의 5번 참고.
-export const APPCHECK_SITE_KEY = "6LcV7UQuAAAAAIOezSKjNQGUi9vKar9Ta3yQ0DGj";
+export const APPCHECK_SITE_KEY = "6LdlNUUuAAAAAM0P-U5aSGh9ILh9kL-lyLQFcODF";
 // 콘솔에서 고른 App Check 제공자: "enterprise"(Fraud Defense / reCAPTCHA Enterprise) 또는 "v3"
 export const APPCHECK_PROVIDER = "enterprise";
