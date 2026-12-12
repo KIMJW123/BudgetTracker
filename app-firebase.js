@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js';
 import { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app-check.js';
-import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, addDoc } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
 import { getAI, getGenerativeModel, GoogleAIBackend } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-ai.js';
 import { firebaseConfig, ALLOWED_EMAILS, GEMINI_MODEL, APPCHECK_SITE_KEY, APPCHECK_PROVIDER } from './firebase-config.js';
@@ -26,7 +26,7 @@ if (firebaseConfig.apiKey === 'YOUR_API_KEY') {
   const wrapDoc = d => ({ id: d.id, exists: d.exists(), data: () => d.data() });
   const db = {
     collection: n => ({
-      onSnapshot: (ok, err) => onSnapshot(collection(fs, n), ok, err),
+      onSnapshot: (ok, err) => onSnapshot(collection(fs, n), { includeMetadataChanges: true }, ok, err),
       add: d => addDoc(collection(fs, n), d),
     }),
     doc: p => ({
@@ -60,6 +60,13 @@ if (firebaseConfig.apiKey === 'YOUR_API_KEY') {
 
   window.fbSignOut = () => signOut(auth).then(() => location.reload());
   $('loginBtn').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { msg.textContent = '로그인하지 못했어요: ' + (e.code || e.message); });
+  const lgForm = $('lgForm');
+  if (lgForm) lgForm.onsubmit = e => {
+    e.preventDefault();
+    msg.textContent = '로그인 중…';
+    signInWithEmailAndPassword(auth, $('lgEmail').value.trim(), $('lgPw').value)
+      .catch(err => { msg.textContent = /invalid|wrong|user-not-found|credential/i.test(err.code || '') ? '이메일이나 비밀번호가 맞지 않아요.' : '로그인하지 못했어요: ' + (err.code || err.message); });
+  };
   let done = false;
   onAuthStateChanged(auth, user => {
     if (!user) { login.hidden = false; return; }
